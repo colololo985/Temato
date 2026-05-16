@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟 + 日程</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 左侧番茄钟 -->
+    <div class="timer-panel">
+      <div class="timer-circle" id="timerCircle">
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-status" id="timerStatus">准备开始</div>
+      </div>
+
+      <div class="round-info">
+        <span class="round-badge" id="roundBadge">第 1/4 轮</span>
+        <span class="mode-badge" id="modeBadge">工作</span>
+      </div>
+
+      <div class="current-task" id="currentTaskDisplay">
+        <span class="task-label">当前任务：</span>
+        <span id="currentTaskName">未选择</span>
+      </div>
+
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="btnStart">开始</button>
+        <button class="btn btn-secondary" id="btnReset">重置</button>
+      </div>
+    </div>
+
+    <!-- 右侧待办清单 -->
+    <div class="todo-panel">
+      <div class="todo-header">
+        <h2>📋 今日待办</h2>
+        <span class="date-text" id="dateText"></span>
+      </div>
+
+      <div class="todo-add">
+        <input type="text" id="taskInput" placeholder="添加新任务..." maxlength="200">
+        <button class="btn btn-add" id="btnAdd">+</button>
+      </div>
+
+      <ul class="todo-list" id="todoList"></ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

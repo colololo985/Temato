@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Build / packaging output
+dist/
+build/
+out/
+release/
+*.exe
+*.dmg
+*.AppImage
+
+# Electron runtime cache
+.cache/
+.electron/
+.electron-gyp/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Claude / local agent state
+.claude/

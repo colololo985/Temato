@@ -1,0 +1,330 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1a1a2e;
+  --panel-bg: #16213e;
+  --text: #e0e0e0;
+  --text-secondary: #8892a4;
+  --accent: #e94560;
+  --accent-work: #e94560;
+  --accent-break: #4a9e8e;
+  --accent-hover: #d63851;
+  --btn-primary: #e94560;
+  --btn-secondary: #253350;
+  --border: #2a3a5c;
+  --completed: #5a6478;
+  --highlight: #3a2040;
+}
+
+body {
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* ===== 番茄钟面板 ===== */
+.timer-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel-bg);
+  padding: 30px;
+  gap: 20px;
+  border-right: 1px solid var(--border);
+}
+
+.timer-circle {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 6px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s;
+  box-shadow: 0 0 30px rgba(233, 69, 96, 0.2);
+}
+
+.timer-circle.break-mode {
+  border-color: var(--accent-break);
+}
+
+.timer-display {
+  font-size: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+
+.timer-status {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.round-info {
+  display: flex;
+  gap: 12px;
+}
+
+.round-badge, .mode-badge {
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.round-badge {
+  background: var(--btn-secondary);
+}
+
+.mode-badge {
+  background: var(--accent);
+  color: #fff;
+}
+
+.mode-badge.break {
+  background: var(--accent-break);
+  color: var(--text);
+}
+
+.current-task {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.current-task .task-label {
+  color: var(--text-secondary);
+}
+
+#currentTaskName {
+  color: var(--accent);
+}
+
+.timer-controls {
+  display: flex;
+  gap: 16px;
+}
+
+/* ===== 按钮 ===== */
+.btn {
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--btn-primary);
+  color: #fff;
+  padding: 10px 36px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary);
+  color: var(--text);
+  padding: 10px 36px;
+}
+
+.btn-secondary:hover {
+  background: #2f4060;
+}
+
+.btn-add {
+  background: var(--accent);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.btn-add:hover {
+  background: var(--accent-hover);
+}
+
+/* ===== 待办面板 ===== */
+.todo-panel {
+  width: 360px;
+  background: var(--bg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.todo-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.date-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.todo-add {
+  display: flex;
+  gap: 8px;
+}
+
+#taskInput {
+  flex: 1;
+  background: #1e2a45;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#taskInput:focus {
+  border-color: var(--accent);
+}
+
+#taskInput::placeholder {
+  color: #5a6478;
+}
+
+/* ===== 任务列表 ===== */
+.todo-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.todo-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+  background: #3a4a6c;
+  border-radius: 2px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #1e2a45;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+
+.todo-item.active {
+  border-color: var(--accent);
+}
+
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--text-secondary);
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.todo-checkbox:hover {
+  border-color: var(--accent);
+}
+
+.todo-checkbox.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.todo-checkbox.checked::after {
+  content: '✓';
+  font-size: 11px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.todo-title {
+  flex: 1;
+  font-size: 14px;
+}
+
+.todo-title.completed {
+  text-decoration: line-through;
+  color: var(--completed);
+}
+
+.todo-pomodoro-count {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--btn-secondary);
+  border-radius: 10px;
+  padding: 2px 8px;
+}
+
+.todo-delete {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.todo-item:hover .todo-delete {
+  opacity: 1;
+}
+
+.todo-delete:hover {
+  color: var(--accent);
+}
+
+.todo-empty {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  padding: 40px 0;
+}
